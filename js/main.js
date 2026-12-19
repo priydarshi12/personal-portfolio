@@ -1,7 +1,34 @@
- AOS.init({
- 	duration: 800,
- 	easing: 'slide'
- });
+(function() {
+
+	"use strict";
+
+	// Typing animation for the hero heading
+	var typingAnimationElement = document.getElementById('typing-animation');
+
+	if (typingAnimationElement) {
+		var typingTexts = [
+			'Backend Software Engineer  ',
+			'Golang Developer  ',
+			"Microservices & Distributed Systems"
+		];
+
+		var playTypingAnimation = function(text) {
+			for (let i = 0; i < text.length; i++) {
+				setTimeout(function() {
+					typingAnimationElement.textContent += text[i];
+				}, i * 200);
+			}
+
+			setTimeout(function() {
+				typingAnimationElement.textContent = '';
+				playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
+			}, text.length * 200);
+		};
+
+		playTypingAnimation(typingTexts[0]);
+	}
+
+})();
 
 (function($) {
 
@@ -237,39 +264,6 @@
 		} , { offset: '95%' } );
 	};
 	contentWayPoint();
-
-	// magnific popup
-	$('.image-popup').magnificPopup({
-    type: 'image',
-    closeOnContentClick: true,
-    closeBtnInside: false,
-    fixedContentPos: true,
-    mainClass: 'mfp-no-margins mfp-with-zoom', // class to remove default margin from left and right side
-     gallery: {
-      enabled: true,
-      navigateByImgClick: true,
-      preload: [0,1] // Will preload 0 - before current, and 1 after the current image
-    },
-    image: {
-      verticalFit: true
-    },
-    zoom: {
-      enabled: true,
-      duration: 300 // don't foget to change the duration also in CSS
-    }
-  });
-
-  $('.popup-youtube, .popup-vimeo, .popup-gmaps').magnificPopup({
-    disableOn: 700,
-    type: 'iframe',
-    mainClass: 'mfp-fade',
-    removalDelay: 160,
-    preloader: false,
-
-    fixedContentPos: false
-  });
-
-
 
 
 
